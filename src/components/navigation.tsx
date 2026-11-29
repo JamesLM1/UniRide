@@ -5,7 +5,7 @@ import {useState,useEffect,useRef} from 'react';
 import {Menu,X,ArrowUpRight,Download,Languages,ArrowRight,BookOpen,Calculator,MapPin} from 'lucide-react';
 import {TikTokIcon,InstagramIcon,FacebookIcon,YouTubeIcon} from './social-icons';
 const appDownloadURL = 'https://www.figma.com/design/EHMJtEVMXvPWpxgxVKUQ2Z/Untitled?node-id=0-1&t=reCxmGRqsSyahWq7-1';
-const appDownloadLabels = {es: 'Explorar prototipo', en: 'Explore prototype', pt: 'Explorar protótipo'} as const;
+const appDownloadLabels = {es: 'Descargar app', en: 'Download app', pt: 'Baixar app'} as const;
 // Cuentas de UniRide compartidas por el equipo.
 const socialPlatforms=[
  {name:'TikTok',Icon:TikTokIcon,href:'https://www.tiktok.com/@uniride0'},
