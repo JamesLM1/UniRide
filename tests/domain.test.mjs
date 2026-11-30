@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {calculateSavings,institutionalEmail} from '../src/lib/calculations.mjs';
+import {calculateCampusSavings,calculateSavings,institutionalEmail} from '../src/lib/calculations.mjs';
 import {seedDemo,demoAction} from '../src/lib/demo.mjs';
 test('Savings compares equal trips, allows a more expensive alternative and handles zero baseline',()=>{
  assert.deepEqual(calculateSavings({currentCost:8,sharedCost:5,tripsPerDay:2,daysPerWeek:5}),{trips:40,currentMonthly:320,sharedMonthly:200,difference:120,percent:38});
@@ -27,4 +27,24 @@ test('Demo requires two independent starts and two arrivals before reviewing',()
  d=demoAction(d,'mateo-demo','confirm_trip',{p_booking_id:id,p_phase:'start'});d=demoAction(d,'mateo-demo','confirm_trip',{p_booking_id:id,p_phase:'end'});assert.equal(d.bookings[0].status,'accepted');
  d=demoAction(d,'ana-demo','confirm_trip',{p_booking_id:id,p_phase:'end'});assert.equal(d.bookings[0].status,'completed');
  d=demoAction(d,'ana-demo','submit_review',{p_booking_id:id,p_rating:4});d=demoAction(d,'ana-demo','submit_review',{p_booking_id:id,p_rating:2});assert.equal(d.reviews.length,1);assert.equal(d.reviews[0].rating,4);
+});
+
+test('Campus savings uses exact attendance days and accepts either decimal separator', () => {
+  const expected = {currentMonthly: 250, sharedMonthly: 125, difference: 125};
+  for (const dailyCost of ['12,50', '12.50']) {
+    assert.deepEqual(calculateCampusSavings({dailyCost, attendanceDays: '20'}), expected);
+  }
+  assert.deepEqual(calculateCampusSavings({dailyCost: '0', attendanceDays: '31'}),
+    {currentMonthly: 0, sharedMonthly: 0, difference: 0});
+  assert.deepEqual(calculateCampusSavings({dailyCost: '0,11', attendanceDays: '3'}),
+    {currentMonthly: 0.33, sharedMonthly: 0.17, difference: 0.16});
+});
+
+test('Campus savings rejects invalid daily costs and attendance outside a calendar month', () => {
+  for (const dailyCost of ['', '-1', '12,345', 'NaN', '1000.01']) {
+    assert.throws(() => calculateCampusSavings({dailyCost, attendanceDays: '20'}));
+  }
+  for (const attendanceDays of ['', '0', '32', '2.5']) {
+    assert.throws(() => calculateCampusSavings({dailyCost: '12.50', attendanceDays}));
+  }
 });
