@@ -10,3 +10,24 @@ export function calculateSavings({currentCost,sharedCost,tripsPerDay,daysPerWeek
 }
 export const money=n=>new Intl.NumberFormat('es-PE',{style:'currency',currency:'PEN',maximumFractionDigits:2}).format(n);
 export const institutionalEmail=email=>/^[^\s@]+@(?:[a-z0-9-]+\.)*(?:[a-z0-9-]+\.edu\.pe|upn\.pe|usil\.pe)$/i.test(email.trim());
+
+/** @param {{dailyCost: string, attendanceDays: string}} inputs */
+export function calculateCampusSavings({dailyCost, attendanceDays}) {
+  const cost = dailyCost.trim();
+  const days = Number(attendanceDays.trim());
+  if (!/^\d{1,4}([.,]\d{1,2})?$/.test(cost)) {
+    throw new Error('Ingresa un gasto diario válido en soles, con hasta dos decimales.');
+  }
+  const soles = Number(cost.replace(',', '.'));
+  if (soles > 1000) throw new Error('El gasto diario debe estar entre S/ 0 y S/ 1000.');
+  if (!Number.isInteger(days) || days < 1 || days > 31) {
+    throw new Error('Ingresa un número entero entre 1 y 31 días.');
+  }
+  const currentCents = Math.round(soles * 100) * days;
+  const sharedCents = Math.round(currentCents / 2);
+  return {
+    currentMonthly: currentCents / 100,
+    sharedMonthly: sharedCents / 100,
+    difference: (currentCents - sharedCents) / 100,
+  };
+}
