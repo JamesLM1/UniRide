@@ -3,7 +3,7 @@ type Question = {
   topic: string;
   prompt: string;
 } & (
-  | {kind: 'name' | 'comment'}
+  | {kind: 'email' | 'comment'}
   | {kind: 'choice' | 'multiple' | 'scale'; options: readonly string[]}
 );
 
@@ -18,8 +18,8 @@ export const difficultyTips = [
 
 export const questions: readonly Question[] = [
   {
-    id: 'name', topic: 'Sobre ti', kind: 'name',
-    prompt: 'Nombre completo',
+    id: 'email', topic: 'Sobre ti', kind: 'email',
+    prompt: 'Correo electrónico',
   },
   {
     id: 'attendance', topic: 'Tu rutina', kind: 'choice',

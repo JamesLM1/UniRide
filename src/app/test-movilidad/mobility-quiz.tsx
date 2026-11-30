@@ -6,13 +6,13 @@ import {difficultyTips, questions} from './quiz-questions';
 import styles from './page.module.css';
 
 type Answers = {
-  name: string;
+  email: string;
   selections: Record<string, number | undefined>;
   features: number[];
   comment: string;
 };
 
-const emptyAnswers: Answers = {name: '', selections: {}, features: [], comment: ''};
+const emptyAnswers: Answers = {email: '', selections: {}, features: [], comment: ''};
 
 export function MobilityQuiz() {
   const [step, setStep] = useState(0);
@@ -58,7 +58,7 @@ export function MobilityQuiz() {
     return (
       <div className={styles.quiz} id="cuestionario">
         <span className={styles.complete}><CheckCircle2 size={19} aria-hidden="true" /> Test completado</span>
-        <h2 className={styles.question} ref={heading} tabIndex={-1}>Tu resultado, {answers.name.trim().split(/\s+/)[0]}</h2>
+        <h2 className={styles.question} ref={heading} tabIndex={-1}>Tu resultado</h2>
         <p className={styles.quizHint}>Calificaste el estrés de tu traslado con <strong>{stress} de 5</strong>.</p>
         {difficulty !== undefined && <p className={styles.tip}>{difficultyTips[difficulty]}</p>}
         <a className={styles.primary} href="#calcular-ahorro">Calcular mi ahorro <ArrowDown size={18} aria-hidden="true" /></a>
@@ -83,12 +83,12 @@ export function MobilityQuiz() {
       <progress className={styles.progress} value={step + 1} max={questions.length} aria-label="Progreso del test" />
       <h2 id="quiz-question" className={styles.question} ref={heading} tabIndex={-1}>{question.prompt}</h2>
 
-      {question.kind === 'name' && (
+      {question.kind === 'email' && (
         <>
-          <input id="quiz-name" className={styles.quizInput} aria-labelledby="quiz-question" aria-describedby="quiz-privacy"
-            value={answers.name} maxLength={80} placeholder="Ej. Andrea López" required pattern={'.*\\S.*'}
-            onChange={event => setAnswers({...answers, name: event.target.value})} />
-          <p id="quiz-privacy" className={styles.quizHint}>Tus respuestas se usan para mostrar tu resultado en esta página.</p>
+          <input id="quiz-email" type="email" autoComplete="email" className={styles.quizInput} aria-labelledby="quiz-question" aria-describedby="quiz-privacy"
+            value={answers.email} maxLength={254} placeholder="Ej. estudiante@ejemplo.com" required
+            onChange={event => setAnswers({...answers, email: event.target.value})} />
+          <p id="quiz-privacy" className={styles.quizHint}>El correo y tus respuestas se quedan en este navegador.</p>
         </>
       )}
 
